@@ -90,6 +90,14 @@ async function copyText(value) {
       if (!ok) throw new Error('copy failed');
     }
     notify('Скопировано');
+
+    if (value === '+79490983199') {
+      trackGoal('phone_copy');
+    }
+
+    if (value === 'Донецк, ул. Артёма, д. 71') {
+      trackGoal('address_copy');
+    }
   } catch {
     notify('Не удалось скопировать. Выделите текст вручную.');
   }
@@ -129,3 +137,22 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }), {threshold: .12});
   document.querySelectorAll('.section-head,.material,.about-inner,.faq-heading,.faq-list,.contact-grid').forEach(el => observer.observe(el));
 }
+// Цели Яндекс Метрики
+function trackGoal(goal) {
+  try {
+    if (typeof window.ym === 'function') {
+      window.ym(114797211, 'reachGoal', goal);
+    }
+  } catch (error) {
+    // Аналитика не должна мешать работе сайта
+  }
+}
+
+// Открытие карты магазина
+document.querySelectorAll(
+  'a[href*="yandex.ru/maps/"][href*="oid=227093651744"]'
+).forEach(link => {
+  link.addEventListener('click', () => {
+    trackGoal('map_click');
+  });
+});
