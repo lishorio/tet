@@ -22,11 +22,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="privacy.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Store",
   "name": "Текстура пола",
+  "url": "https://texturefloor.ru/",
+  "image": "https://texturefloor.ru/assets/hero-laminate.webp",
   "description": "Магазин «Текстура пола» в Донецке: ламинат, кварц-винил, линолеум и керамогранит. Ул. Артёма, 71. Ежедневно 10:00–17:00. Телефон +7 (949) 098-31-99.",
   "telephone": "+79490983199",
   "address": {
@@ -60,22 +63,10 @@
   }
 }
   </script>
+  <script src="privacy.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114797211', 'ym');
-
-    ym(114797211, 'init', {ssr:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114797211" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
   <a class="skip" href="#main">К содержанию</a>
 
   <header class="header">
@@ -321,15 +312,14 @@
           </a>
         </div>
         <div class="map-embed">
-          <iframe
-            src="https://yandex.ru/map-widget/v1/?z=12&amp;ol=biz&amp;oid=227093651744"
-            width="560"
-            height="400"
-            frameborder="0"
-            loading="lazy"
-            title="Магазин Текстура пола на Яндекс Картах"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+          <div class="privacy-map-placeholder" id="map-placeholder">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <strong>Магазин на карте</strong>
+            <p>Донецк, ул. Артёма, 71. Интерактивная карта загружается с Яндекса по вашему запросу.</p>
+            <button type="button" class="privacy-action" id="load-store-map">Показать карту</button>
+            <small>При загрузке Яндекс получит технические данные вашего браузера.</small>
+          </div>
+          <iframe id="store-map" data-src="https://yandex.ru/map-widget/v1/?z=12&amp;ol=biz&amp;oid=227093651744" width="560" height="400" hidden title="Магазин Текстура пола на Яндекс Картах" referrerpolicy="no-referrer" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -353,6 +343,10 @@
     <div class="wrap footer-bottom">
       <span>© <span id="year">2026</span> Текстура пола</span>
       <span>Донецк · ул. Артёма, 71 · ежедневно 10:00–17:00</span>
+    </div>
+    <div class="wrap privacy-footer">
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <button type="button" id="cookie-settings">Настройки cookies</button>
     </div>
   </footer>
 
@@ -395,5 +389,14 @@
   </dialog>
 
   <div class="toast" role="status" aria-live="polite"></div>
+  <aside class="privacy-banner" id="cookie-banner" aria-labelledby="cookie-heading" hidden>
+    <h2 id="cookie-heading">Настройки конфиденциальности</h2>
+    <p>С вашего согласия ИП Бондаревская Екатерина Александровна использует Яндекс Метрику для анализа посещений и действий на сайте. Аналитические cookies и идентификаторы браузера помогают улучшать сайт. Без согласия аналитика не запускается.</p>
+    <a class="privacy-details" href="privacy.html">Политика конфиденциальности и сведения о данных</a>
+    <div class="privacy-buttons">
+      <button type="button" class="privacy-action privacy-neutral" id="cookie-reject">Без аналитики</button>
+      <button type="button" class="privacy-action privacy-neutral" id="cookie-accept">Разрешить аналитику</button>
+    </div>
+  </aside>
 </body>
 </html>
